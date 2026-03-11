@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbearia Dona Maria - Tradição e Estilo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --terracotta: #C75B39;
+            --terracotta-light: #D97B5D;
+            --terracotta-dark: #A84A2D;
+            --warm-brown: #5D4037;
+            --cream: #F5F1E8;
+            --dark-brown: #3E2723;
+            --gold: #D4A574;
+            --text-light: #F5F1E8;
+            --text-dark: #2C1810;
+            --success: #4CAF50;
+            --success-light: #E8F5E9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background: rgba(245, 241, 232, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(199, 91, 57, 0.1);
+        }
+
+        nav.scrolled {
+            padding: 1rem 5%;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-brown);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--terracotta);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--warm-brown);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--terracotta);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--terracotta);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--terracotta);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid var(--terracotta);
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--terracotta);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(199, 91, 57, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--cream) 0%, #EDE8DC 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(199, 91, 57, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            line-height: 1.1;
+            color: var(--dark-brown);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .hero-content h1 span {
+            color: var(--terracotta);
+            display: block;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: var(--warm-brown);
+            margin-bottom: 2rem;
+            max-width: 500px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.2s forwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.4s forwards;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--dark-brown);
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid var(--dark-brown);
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--dark-brown);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            position: relative;
+            opacity: 0;
+            animation: fadeIn 1.5s ease 0.5s forwards;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .floating-card {
+            position: absolute;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .floating-card-1 {
+            bottom: 50px;
+            left: -30px;
+            animation-delay: 0s;
+        }
+
+        .floating-card-2 {
+            top: 50px;
+            right: -20px;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Services Section */
+        .services {
+            padding: 6rem 5%;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--dark-brown);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--warm-brown);
+            font-size: 1.1rem;
+        }
+
+        .services-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--cream);
+            padding: 2.5rem;
+            border-radius: 20px;
+            transition: all 0.3s;
+            border: 1px solid rgba(199, 91, 57, 0.1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--terracotta);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover, .service-card.selected {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-color: var(--terracotta);
+        }
+
+        .service-card:hover::before, .service-card.selected::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--terracotta);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover .service-icon, .service-card.selected .service-icon {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--dark-brown);
+            margin-bottom: 0.5rem;
+        }
+
+        .service-card p {
+            color: var(--warm-brown);
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--terracotta);
+        }
+
+        .service-card.selected {
+            background: var(--success-light);
+            border: 2px solid var(--success);
+        }
+
+        .selected-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--success);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        .service-card.selected .selected-badge {
+            display: block;
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 5%;
+            background: linear-gradient(to right, var(--dark-brown) 50%, var(--cream) 50%);
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-content {
+            color: var(--text-light);
+            padding-right: 2rem;
+        }
+
+        .about-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        .stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stat-item p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+        }
+
+        .experience-badge {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background: var(--terracotta);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(199, 91, 57, 0.3);
+        }
+
+        .experience-badge h4 {
+            font-size: 3rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .experience-badge p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 6rem 5%;
+            background: var(--cream);
+        }
+
+        .testimonials-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 4rem;
+            color: var(--terracotta);
+            opacity: 0.2;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .stars {
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-card p {
+            color: var(--warm-brown);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .client-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .client-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--terracotta-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .client-info h4 {
+            color: var(--dark-brown);
+            font-size: 1rem;
+        }
+
+        .client-info span {
+            color: var(--warm-brown);
+            font-size: 0.85rem;
+        }
+
+        /* Booking Section */
+        .booking {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, #fff 0%, var(--cream) 100%);
+        }
+
+        .booking-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .booking-notice {
+            background: linear-gradient(135deg, var(--terracotta) 0%, var(--terracotta-dark) 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 10px 30px rgba(199, 91, 57, 0.2);
+        }
+
+        .booking-notice-icon {
+            font-size: 2rem;
+            background: rgba(255,255,255,0.2);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .booking-notice-content h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .booking-notice-content p {
+            font-size: 0.9rem;
+            opacity: 0.95;
+            margin: 0;
+        }
+
+        .booking-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            border: 1px solid rgba(199, 91, 57, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark-brown);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(199, 91, 57, 0.2);
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--terracotta);
+            box-shadow: 0 0 0 4px rgba(199, 91, 57, 0.1);
+        }
+
+        .payment-section {
+            background: var(--cream);
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            border: 2px dashed var(--terracotta-light);
+        }
+
+        .payment-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark-brown);
+        }
+
+        .payment-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+        }
+
+        .payment-details {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .payment-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .payment-row:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--terracotta);
+            background: var(--success-light);
+            margin: 0 -1.5rem -1.5rem -1.5rem;
+            padding: 1rem 1.5rem;
+            border-radius: 0 0 15px 15px;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .payment-method {
+            border: 2px solid rgba(199, 91, 57, 0.2);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .payment-method:hover {
+            border-color: var(--terracotta);
+            transform: translateY(-2px);
+        }
+
+        .payment-method.selected {
+            border-color: var(--success);
+            background: var(--success-light);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.2);
+        }
+
+        .payment-method-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-method-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--dark-brown);
+        }
+
+        .security-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            color: var(--warm-brown);
+            font-size: 0.85rem;
+        }
+
+        .btn-full {
+            width: 100%;
+            padding: 1.2rem;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-full.processing {
+            background: var(--warm-brown);
+            border-color: var(--warm-brown);
+        }
+
+        .btn-full.success {
+            background: var(--success);
+            border-color: var(--success);
+        }
+
+        .terms {
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--warm-brown);
+            text-align: center;
+        }
+
+        .terms a {
+            color: var(--terracotta);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal {
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+            color: white;
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes scaleIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .modal h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--dark-brown);
+            margin-bottom: 1rem;
+        }
+
+        .modal p {
+            color: var(--warm-brown);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-details {
+            background: var(--cream);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+
+        .modal-detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .modal-detail-row:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            color: var(--terracotta);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-brown);
+            color: var(--text-light);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            line-height: 2;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--terracotta);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark-brown);
+            transition: all 0.3s;
+        }
+
+        @media (max-width: 968px) {
+            .hero-container,
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .about {
+                background: var(--dark-brown);
+            }
+
+            .about-content {
+                padding-right: 0;
+            }
+
+            .about-image {
+                order: -1;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .floating-card {
+                display: none;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-form {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">✂</div>
+                Dona Maria
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#depoimentos">Depoimentos</a></li>
+            </ul>
+            <a href="#agendar" class="btn-primary">Agendar Horário</a>
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Tradição que <span>Transforma</span></h1>
+                <p>Na Barbearia Dona Maria, cada corte é uma obra de arte. Há mais de 15 anos criando estilos únicos em um ambiente acolhedor que mistura tradição e modernidade.</p>
+                <div class="hero-buttons">
+                    <a href="#agendar" class="btn-primary">Agendar Agora</a>
+                    <a href="#servicos" class="btn-secondary">Nossos Serviços</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=800&h=600&fit=crop" alt="Barbearia moderna e acolhedora">
+                <div class="floating-card floating-card-1">
+                    <div style="font-size: 2rem;">⭐</div>
+                    <div>
+                        <strong>4.9/5</strong>
+                        <p style="font-size: 0.85rem; margin: 0;">Avaliação dos clientes</p>
+                    </div>
+                </div>
+                <div class="floating-card floating-card-2">
+                    <div style="font-size: 2rem;">🏆</div>
+                    <div>
+                        <strong>Top 3</strong>
+                        <p style="font-size: 0.85rem; margin: 0;">Melhor barbearia da cidade</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="servicos">
+        <div class="section-header">
+            <h2>Nossos Serviços</h2>
+            <p>Cuidados especiais para o estilo masculino moderno, com produtos premium e técnicas tradicionais</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card" data-service="corte" data-price="45" onclick="selectService(this)">
+                <span class="selected-badge">SELECIONADO</span>
+                <div class="service-icon">✂️</div>
+                <h3>Corte Clássico</h3>
+                <p>Técnicas tradicionais de precisão com acabamento impecável, incluando lavagem e finalização.</p>
+                <div class="price">R$ 45,00</div>
+            </div>
+            <div class="service-card" data-service="barba" data-price="40" onclick="selectService(this)">
+                <span class="selected-badge">SELECIONADO</span>
+                <div class="service-icon">🧔</div>
+                <h3>Barba Completa</h3>
+                <p>Modelagem, hidratação e tratamento com toalha quente e produtos especiais para a pele.</p>
+                <div class="price">R$ 40,00</div>
+            </div>
+            <div class="service-card" data-service="combo" data-price="80" onclick="selectService(this)">
+                <span class="selected-badge">SELECIONADO</span>
+                <div class="service-icon">👔</div>
+                <h3>Combo Premium</h3>
+                <p>Corte + Barba + Sobrancelha. A experiência completa de cuidado masculino.</p>
+                <div class="price">R$ 80,00</div>
+            </div>
+            <div class="service-card" data-service="tratamento" data-price="60" onclick="selectService(this)">
+                <span class="selected-badge">SELECIONADO</span>
+                <div class="service-icon">💈</div>
+                <h3>Tratamento Capilar</h3>
+                <p>Hidratação profunda, reconstrução e dicas personalizadas para seus cabelos.</p>
+                <div class="price">R$ 60,00</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="sobre">
+        <div class="about-container">
+            <div class="about-content">
+                <h2>Uma História de Dedicação</h2>
+                <p>Fundada em 2008 por Maria Silva, a barbearia nasceu do sonho de criar um espaço onde homens pudessem se cuidar sem abrir mão do aconchego de um ambiente familiar.</p>
+                <p>Aqui, cada cliente é recebido como um amigo de longa data. Nossa missão vai além do corte: é proporcionar momentos de desconexão, conversa e bem-estar.</p>
+                <div class="stats">
+                    <div class="stat-item">
+                        <h3>15+</h3>
+                        <p>Anos de história</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>10k+</h3>
+                        <p>Clientes felizes</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>5</h3>
+                        <p>Barbeiros experts</p>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=800&h=600&fit=crop" alt="Interior da barbearia">
+                <div class="experience-badge">
+                    <h4>15</h4>
+                    <p>Anos de<br>Excelência</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="depoimentos">
+        <div class="section-header">
+            <h2>O Que Dizem Nossos Clientes</h2>
+            <p>Histórias reais de quem faz parte da nossa família</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"Ambiente incrível, cheiro de café e produtos premium. O João é um mestre na tesoura. Saio renovado a cada visita!"</p>
+                <div class="client-info">
+                    <div class="client-avatar">RC</div>
+                    <div>
+                        <h4>Ricardo Costa</h4>
+                        <span>Cliente desde 2019</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"Finalmente encontrei um lugar onde posso relaxar enquanto cuido da aparência. A atenção aos detalhes é impressionante."</p>
+                <div class="client-info">
+                    <div class="client-avatar">FS</div>
+                    <div>
+                        <h4>Felipe Santos</h4>
+                        <span>Cliente desde 2021</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"Levo meu filho desde os 5 anos. A paciência e carinho com crianças é especial. Virou nosso programa de sábado."</p>
+                <div class="client-info">
+                    <div class="client-avatar">AM</div>
+                    <div>
+                        <h4>André Mendes</h4>
+                        <span>Cliente desde 2015</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="booking" id="agendar">
+        <div class="booking-container">
+            <div class="section-header">
+                <h2>Agende Seu Horário</h2>
+                <p>Escolha o melhor dia e horário para sua transformação</p>
+            </div>
+
+            <div class="booking-notice">
+                <div class="booking-notice-icon">💳</div>
+                <div class="booking-notice-content">
+                    <h4>Confirmação com Garantia</h4>
+                    <p>Para garantir seu horário, é necessário o pagamento de 50% do valor do serviço como sinal. O valor será descontado do total no dia do atendimento.</p>
+                </div>
+            </div>
+
+            <form class="booking-form" id="bookingForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Nome completo *</label>
+                        <input type="text" id="name" placeholder="Digite seu nome completo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">WhatsApp *</label>
+                        <input type="tel" id="phone" placeholder="(11) 99999-9999" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">E-mail *</label>
+                        <input type="email" id="email" placeholder="seu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Data preferida *</label>
+                        <input type="date" id="date" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="time">Horário *</label>
+                        <select id="time" required>
+                            <option value="">Selecione um horário</option>
+                            <option value="09:00">09:00</option>
+                            <option value="10:00">10:00</option>
+                            <option value="11:00">11:00</option>
+                            <option value="14:00">14:00</option>
+                            <option value="15:00">15:00</option>
+                            <option value="16:00">16:00</option>
+                            <option value="17:00">17:00</option>
+                            <option value="18:00">18:00</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="barber">Preferência de Barbeiro</label>
+                        <select id="barber">
+                            <option value="qualquer">Qualquer disponível</option>
+                            <option value="joao">João (Especialista em degradê)</option>
+                            <option value="maria">Maria (Barba e tratamentos)</option>
+                            <option value="pedro">Pedro (Cortes clássicos)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="service-select">Serviço desejado *</label>
+                    <select id="service-select" required onchange="updatePaymentDetails()">
+                        <option value="">Selecione um serviço</option>
+                        <option value="corte" data-price="45">Corte Clássico - R$ 45,00</option>
+                        <option value="barba" data-price="40">Barba Completa - R$ 40,00</option>
+                        <option value="combo" data-price="80">Combo Premium - R$ 80,00</option>
+                        <option value="tratamento" data-price="60">Tratamento Capilar - R$ 60,00</option>
+                    </select>
+                </div>
+
+                <div class="payment-section">
+                    <div class="payment-header">
+                        <span style="font-size: 1.5rem;">💰</span>
+                        <h3>Resumo do Pagamento</h3>
+                    </div>
+
+                    <div class="payment-details">
+                        <div class="payment-row">
+                            <span>Serviço selecionado:</span>
+                            <span id="service-name">-</span>
+                        </div>
+                        <div class="payment-row">
+                            <span>Valor total:</span>
+                            <span id="total-price">R$ 0,00</span>
+                        </div>
+                        <div class="payment-row">
+                            <span>Sinal de garantia (50%):</span>
+                            <span id="deposit-price" style="color: var(--terracotta); font-weight: 700;">R$ 0,00</span>
+                        </div>
+                        <div class="payment-row">
+                            <span>Restante a pagar no dia:</span>
+                            <span id="remaining-price">R$ 0,00</span>
+                        </div>
+                    </div>
+
+                    <label style="display: block; margin-bottom: 0.5rem; color: var(--dark-brown); font-weight: 600; font-size: 0.9rem;">Forma de pagamento do sinal:</label>
+                    <div class="payment-methods">
+                        <div class="payment-method" onclick="selectPayment(this, 'pix')">
+                            <div class="payment-method-icon">⚡</div>
+                            <div class="payment-method-name">PIX</div>
+                        </div>
+                        <div class="payment-method" onclick="selectPayment(this, 'credit')">
+                            <div class="payment-method-icon">💳</div>
+                            <div class="payment-method-name">Cartão</div>
+                        </div>
+                        <div class="payment-method" onclick="selectPayment(this, 'boleto')">
+                            <div class="payment-method-icon">📄</div>
+                            <div class="payment-method-name">Boleto</div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="payment-method" required>
+
+                    <div class="security-badge">
+                        <span>🔒</span>
+                        <span>Pagamento 100% seguro • Ambiente criptografado</span>
+                    </div>
+                </div>
+
+                <div class="terms">
+                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                        <input type="checkbox" id="terms" required style="width: auto;">
+                        <span>Li e aceito as <a href="#">políticas de cancelamento</a> e <a href="#">termos de uso</a> *</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-primary btn-full" id="submitBtn">
+                    <span>💳</span>
+                    <span>Pagar Sinal e Confirmar Agendamento</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <div class="modal-overlay" id="successModal">
+        <div class="modal">
+            <div class="modal-icon">✓</div>
+            <h3>Agendamento Confirmado!</h3>
+            <p>Seu horário está garantido. Enviamos um e-mail e WhatsApp com todos os detalhes.</p>
+            
+            <div class="modal-details">
+                <div class="modal-detail-row">
+                    <span>Serviço:</span>
+                    <span id="modal-service">-</span>
+                </div>
+                <div class="modal-detail-row">
+                    <span>Data:</span>
+                    <span id="modal-date">-</span>
+                </div>
+                <div class="modal-detail-row">
+                    <span>Horário:</span>
+                    <span id="modal-time">-</span>
+                </div>
+                <div class="modal-detail-row">
+                    <span>Sinal pago:</span>
+                    <span id="modal-deposit">-</span>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="closeModal()" style="width: 100%;">
+                Entendi, obrigado!
+            </button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Barbearia Dona Maria</h3>
+                <p>Tradição, estilo e aconchego desde 2008. Cada visita é uma experiência única de cuidado masculino.</p>
+                <div class="social-links">
+                    <a href="#">📷</a>
+                    <a href="#">📘</a>
+                    <a href="#">🐦</a>
+                    <a href="#">📱</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <p>📍 Rua das Flores, 123 - Centro</p>
+                <p>📞 (11) 3333-4444</p>
+                <p>✉️ contato@donamaria.com</p>
+                <p>🕐 Seg-Sáb: 9h às 20h</p>
+            </div>
+            <div class="footer-section">
+                <h3>Links Rápidos</h3>
+                <p><a href="#home">Início</a></p>
+                <p><a href="#servicos">Serviços</a></p>
+                <p><a href="#sobre">Sobre Nós</a></p>
+                <p><a href="#agendar">Agendar</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Barbearia Dona Maria. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Service selection from cards
+        function selectService(card) {
+            // Remove selection from all cards
+            document.querySelectorAll('.service-card').forEach(c => c.classList.remove('selected'));
+            
+            // Add selection to clicked card
+            card.classList.add('selected');
+            
+            // Update select dropdown
+            const service = card.dataset.service;
+            const select = document.getElementById('service-select');
+            select.value = service;
+            
+            // Scroll to booking
+            document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' });
+            
+            updatePaymentDetails();
+        }
+
+        // Update payment details
+        function updatePaymentDetails() {
+            const select = document.getElementById('service-select');
+            const option = select.options[select.selectedIndex];
+            
+            if (!option.value) {
+                document.getElementById('service-name').textContent = '-';
+                document.getElementById('total-price').textContent = 'R$ 0,00';
+                document.getElementById('deposit-price').textContent = 'R$ 0,00';
+                document.getElementById('remaining-price').textContent = 'R$ 0,00';
+                return;
+            }
+
+            const price = parseFloat(option.dataset.price);
+            const deposit = price * 0.5;
+            const remaining = price * 0.5;
+
+            document.getElementById('service-name').textContent = option.text.split(' - ')[0];
+            document.getElementById('total-price').textContent = `R$ ${price.toFixed(2).replace('.', ',')}`;
+            document.getElementById('deposit-price').textContent = `R$ ${deposit.toFixed(2).replace('.', ',')}`;
+            document.getElementById('remaining-price').textContent = `R$ ${remaining.toFixed(2).replace('.', ',')}`;
+        }
+
+        // Payment method selection
+        function selectPayment(element, method) {
+            document.querySelectorAll('.payment-method').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+            document.getElementById('payment-method').value = method;
+        }
+
+        // Form submission
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('submitBtn');
+            const originalContent = btn.innerHTML;
+            
+            // Validate payment method
+            if (!document.getElementById('payment-method').value) {
+                alert('Por favor, selecione uma forma de pagamento para o sinal.');
+                return;
+            }
+
+            // Simulate processing
+            btn.disabled = true;
+            btn.classList.add('processing');
+            btn.innerHTML = '<span>⏳</span><span>Processando pagamento...</span>';
+            
+            setTimeout(() => {
+                btn.classList.remove('processing');
+                btn.classList.add('success');
+                btn.innerHTML = '<span>✓</span><span>Pagamento confirmado!</span>';
+                
+                // Fill modal details
+                const serviceSelect = document.getElementById('service-select');
+                document.getElementById('modal-service').textContent = serviceSelect.options[serviceSelect.selectedIndex].text.split(' - ')[0];
+                document.getElementById('modal-date').textContent = new Date(document.getElementById('date').value).toLocaleDateString('pt-BR');
+                document.getElementById('modal-time').textContent = document.getElementById('time').value;
+                document.getElementById('modal-deposit').textContent = document.getElementById('deposit-price').textContent;
+                
+                // Show modal
+                setTimeout(() => {
+                    document.getElementById('successModal').classList.add('active');
+                    
+                    // Reset form
+                    setTimeout(() => {
+                        btn.disabled = false;
+                        btn.classList.remove('success');
+                        btn.innerHTML = originalContent;
+                        this.reset();
+                        document.querySelectorAll('.payment-method').forEach(el => el.classList.remove('selected'));
+                        document.querySelectorAll('.service-card').forEach(c => c.classList.remove('selected'));
+                        updatePaymentDetails();
+                    }, 500);
+                }, 500);
+            }, 2000);
+        });
+
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('active');
+        }
+
+        // Set minimum date to today
+        document.getElementById('date').min = new Date().toISOString().split('T')[0];
+
+        // Phone mask
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length <= 11) {
+                value = value.replace(/^(\d{2})(\d)/g, '($1) $2');
+                value = value.replace(/(\d)(\d{4})$/, '$1-$2');
+                e.target.value = value;
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
